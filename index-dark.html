@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hạ an — Kho file tải về</title>
+<meta name="description" content="Kho APK, mod game &amp; app. Tải trực tiếp, cập nhật liên tục.">
+<meta property="og:title" content="hạ an — Kho file tải về">
+<meta property="og:description" content="APK, mod game &amp; app. Tải trực tiếp, không qua trung gian.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#07070c;
+    --card:rgba(255,255,255,.055);
+    --line:rgba(255,255,255,.10);
+    --text:#f4f4f8;
+    --muted:#9aa0b4;
+    --accent:#ff2d6f;
+    --accent2:#7c5cff;
+    --ok:#27e0a0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--text);
+    display:flex;justify-content:center;
+    padding:28px 18px 56px;overflow-x:hidden;min-height:100vh;
+  }
+  body::before{
+    content:"";position:fixed;inset:-30%;z-index:-1;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255,45,111,.22), transparent 42%),
+      radial-gradient(circle at 86% 26%, rgba(124,92,255,.22), transparent 45%),
+      radial-gradient(circle at 50% 102%, rgba(39,224,160,.10), transparent 42%);
+    animation:drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    from{transform:translate3d(-2%,-1%,0) scale(1)}
+    to{transform:translate3d(2%,2%,0) scale(1.06)}
+  }
+  .wrap{width:100%;max-width:470px}
+
+  /* profile */
+  .profile{text-align:center;padding:8px 0 24px}
+  .avatar{
+    width:92px;height:92px;margin:0 auto 14px;border-radius:50%;overflow:hidden;
+    box-shadow:0 0 0 4px rgba(255,255,255,.07),0 18px 46px rgba(255,45,111,.30);
+    background:#14141d;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  h1{font-size:23px;letter-spacing:-.4px;margin-bottom:5px}
+  .tagline{color:var(--muted);font-size:13.5px;line-height:1.55;margin-bottom:13px}
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .badge{
+    font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+    padding:6px 11px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:#cfd3e2;
+  }
+  .badge.ok{color:#052a1d;background:var(--ok);border-color:transparent}
+
+  /* share bar */
+  .sharebar{display:flex;gap:10px;margin:6px 0 22px}
+  .btn{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 14px;border-radius:14px;font-size:13.5px;font-weight:700;
+    color:var(--text);background:var(--card);border:1px solid var(--line);
+    cursor:pointer;text-decoration:none;font-family:inherit;
+    transition:transform .16s ease,background .16s ease,border-color .16s ease;
+  }
+  .btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+  .btn:active{transform:scale(.97)}
+
+  /* file card */
+  .file{
+    position:relative;border-radius:22px;padding:20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+    border:1px solid var(--line);backdrop-filter:blur(14px);
+    box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;
+    margin-bottom:16px;
+  }
+  .file::before{
+    content:"";position:absolute;inset:-1px auto auto -1px;width:180px;height:180px;
+    background:radial-gradient(circle,rgba(255,45,111,.22),transparent 70%);
+    pointer-events:none;
+  }
+  .file-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .appicon{
+    flex:0 0 58px;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;
+    font-size:28px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 10px 26px rgba(255,45,111,.28);
+  }
+  .file-title{flex:1;min-width:0}
+  .file-title h2{font-size:17px;letter-spacing:-.2px;margin-bottom:4px}
+  .meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+  .meta .dot{opacity:.45}
+  .desc{font-size:13.5px;line-height:1.65;color:#c9cede;margin-bottom:16px}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+  .tag{font-size:11.5px;color:#dfe3f1;background:rgba(255,255,255,.06);
+       border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .download{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;padding:16px;border-radius:16px;text-decoration:none;
+    font-size:15px;font-weight:800;color:#fff;letter-spacing:.2px;
+    background:linear-gradient(135deg,#ff2d6f,#7c5cff);
+    box-shadow:0 14px 36px rgba(255,45,111,.30);
+    transition:transform .16s ease,filter .16s ease;
+  }
+  .download:hover{filter:brightness(1.07)}
+  .download:active{transform:scale(.975)}
+  .download small{font-weight:600;opacity:.82;font-size:12px}
+
+  /* guide */
+  .section{
+    margin-top:22px;padding:20px;border-radius:20px;
+    background:rgba(255,255,255,.035);border:1px solid var(--line);
+  }
+  .section h3{font-size:13px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .step{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+  .step:last-child{border-bottom:0;padding-bottom:0}
+  .step .n{
+    flex:0 0 25px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+  }
+  .step p{font-size:13.5px;line-height:1.6;color:#c9cede}
+  .step b{color:var(--text)}
+  .note{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
+        font-size:12.5px;line-height:1.65;color:#9aa0b4}
+
+  footer{text-align:center;margin-top:30px;color:#6c7186;font-size:12px;line-height:1.8}
+  footer b{color:#9aa0b4;font-weight:600}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+    background:#15151f;border:1px solid var(--line);color:#fff;
+    padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+    box-shadow:0 14px 36px rgba(0,0,0,.5);z-index:10;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:380px){
+    h1{font-size:21px}
+    .file{padding:17px}
+    .appicon{flex-basis:52px;width:52px;height:52px;font-size:25px}
+    .sharebar{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="profile">
+    <div class="avatar">
+      <img src="assets/avatar-ha.png" alt="hạ an">
+    </div>
+    <h1>hạ an</h1>
+    <p class="tagline">Kho APK, Mod game &amp; app.<br>Tải trực tiếp — không qua link rút gọn.</p>
+    <div class="badges">
+      <span class="badge ok">Miễn phí</span>
+      <span class="badge">Android</span>
+      <span class="badge">Cập nhật 2026</span>
+    </div>
+  </header>
+
+  <div class="sharebar">
+    <button class="btn" id="copyBtn" type="button">🔗 Copy link trang</button>
+    <button class="btn" id="shareBtn" type="button">📤 Chia sẻ</button>
+  </div>
+
+  <!-- ================= FILE CARD ================= -->
+  <article class="file">
+    <div class="file-head">
+      <div class="appicon">🔥</div>
+      <div class="file-title">
+        <h2>StreakTok Việt Hoá</h2>
+        <div class="meta">
+          <span>v1.1.0</span><span class="dot">•</span>
+          <span>Android</span><span class="dot">•</span>
+          <span>2.0 MB</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="desc">
+      Bản Việt hoá tiếng Việt đầy đủ cho StreakTok. Đã tắt tự động cập nhật,
+      ký bằng đúng debug key gốc để cài đè lên bản hiện tại mà không mất dữ liệu.
+    </p>
+
+    <div class="tags">
+      <span class="tag">🇻🇳 Tiếng Việt</span>
+      <span class="tag">🚫 Không auto-update</span>
+      <span class="tag">🔑 Debug key gốc</span>
+      <span class="tag">✨ Credit: hạ an</span>
+    </div>
+
+    <a class="download" href="files/StreakTok-VietHoa.apk" download="StreakTok-VietHoa.apk">
+      ⬇️ Tải APK <small>2.0 MB</small>
+    </a>
+  </article>
+
+  <!-- ================= GUIDE ================= -->
+  <section class="section" id="huong-dan">
+    <h3>Hướng dẫn cài đặt</h3>
+
+    <div class="step">
+      <span class="n">1</span>
+      <p>Bấm <b>Tải APK</b> ở trên, đợi file tải xong trong mục <b>Downloads</b>.</p>
+    </div>
+    <div class="step">
+      <span class="n">2</span>
+      <p>Nếu điện thoại hỏi, bật <b>Cài đặt ứng dụng không rõ nguồn gốc</b> cho trình duyệt / trình quản lý file.</p>
+    </div>
+    <div class="step">
+      <span class="n">3</span>
+      <p>Play Protect có thể cảnh báo vì app đã sửa đổi — chọn <b>Vẫn cài đặt</b>.</p>
+    </div>
+    <div class="step">
+      <span class="n">4</span>
+      <p>Mở app, cấp quyền bộ nhớ / thông báo nếu được hỏi. Xong.</p>
+    </div>
+
+    <p class="note">
+      Nếu cài báo “Ứng dụng chưa được cài đặt” hoặc lỗi chữ ký: gỡ bản StreakTok cũ trước khi cài bản này.
+      Dữ liệu tài khoản vẫn ở trên máy chủ, không mất khi gỡ app.
+    </p>
+  </section>
+
+  <footer>
+    © 2026 <b>hạ an</b> · Chia sẻ miễn phí, không bán lại.<br>
+    Link hỏng? Nhắn em để cập nhật bản mới.
+  </footer>
+
+</main>
+
+<div class="toast" id="toast">Đã copy link trang</div>
+
+<script>
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Đã copy link trang');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Đã copy link trang'); }
+      catch { showToast('Không copy được, anh copy thủ công nhé'); }
+      ta.remove();
+    }
+  });
+
+  const shareBtn = document.getElementById('shareBtn');
+  if (navigator.share) {
+    shareBtn.addEventListener('click', async () => {
+      try {
+        await navigator.share({
+          title: document.title,
+          text: 'Kho APK & Mod — hạ an',
+          url: location.href
+        });
+      } catch {}
+    });
+  } else {
+    shareBtn.addEventListener('click', () => {
+      document.getElementById('copyBtn').click();
+    });
+  }
+</script>
+</body>
+</html>
