@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>hạ an — Kho APK &amp; Mod</title>
+<meta name="description" content="Kho APK, mod game &amp; app. Tải trực tiếp, cập nhật mỗi tuần.">
+<meta name="theme-color" content="#fbf0e6">
+<meta property="og:title" content="hạ an — Kho APK &amp; Mod">
+<meta property="og:description" content="APK, mod game &amp; app. Tải trực tiếp, không qua trung gian.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg1:#fdf7f1;
+    --bg2:#f8e9dc;
+    --card:#eab595;
+    --card-hi:#f2c3a6;
+    --ink:#2c1a12;
+    --ink-soft:#5d3a2a;
+    --ink-mute:#8a6451;
+    --line:rgba(44,26,18,.10);
+    --accent:#ff3b6b;
+    --accent2:#7c5cff;
+    --ok:#18a36b;
+    --radius:16px;
+    --shadow:0 10px 26px rgba(120,72,45,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 460px at 84% -8%, rgba(255,176,128,.42), transparent 62%),
+      radial-gradient(700px 420px at -10% 22%, rgba(255,209,224,.45), transparent 60%),
+      linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
+    min-height:100vh;
+    display:flex;justify-content:center;
+    padding:26px 18px 44px;
+  }
+  .wrap{width:100%;max-width:470px}
+
+  /* ---------- profile ---------- */
+  .profile{text-align:center;padding:6px 0 22px}
+  .avatar{
+    width:96px;height:96px;margin:0 auto 12px;border-radius:50%;overflow:hidden;
+    border:4px solid #fff;
+    box-shadow:0 10px 26px rgba(150,90,55,.28);
+    background:#f3d8c4;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .profile h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:30px;font-weight:700;letter-spacing:.2px;color:var(--ink);
+    line-height:1.15;
+  }
+  .profile .handle{font-size:13px;color:var(--ink-mute);margin-top:3px;letter-spacing:.2px}
+  .socials{display:flex;justify-content:center;gap:18px;margin-top:14px}
+  .socials a{
+    width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+    color:var(--ink-soft);background:rgba(255,255,255,.55);
+    border:1px solid var(--line);text-decoration:none;
+    transition:transform .15s ease,background .15s ease;
+  }
+  .socials a:active{transform:scale(.94)}
+  .socials a:hover{background:#fff}
+  .socials svg{width:21px;height:21px;display:block}
+
+  /* ---------- file list ---------- */
+  .list{display:flex;flex-direction:column;gap:14px}
+  .item{
+    position:relative;
+    display:flex;align-items:center;gap:14px;
+    background:linear-gradient(180deg,var(--card-hi),var(--card));
+    border-radius:var(--radius);
+    padding:14px 12px 14px 14px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,.35);
+    text-decoration:none;color:inherit;
+    transition:transform .15s ease,filter .15s ease;
+    overflow:hidden;
+  }
+  .item::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 46%);
+    pointer-events:none;
+  }
+  .item:active{transform:scale(.985)}
+  .thumb{
+    flex:0 0 58px;width:58px;height:58px;border-radius:13px;overflow:hidden;
+    background:#fff;box-shadow:0 6px 14px rgba(120,60,30,.22);
+    display:grid;place-items:center;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .item-body{flex:1;min-width:0}
+  .item-title{
+    font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.25;
+    letter-spacing:.1px;margin-bottom:4px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .item-sub{
+    font-size:12px;color:var(--ink-soft);line-height:1.4;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .item-sub .dot{opacity:.5;margin:0 4px}
+  .kebab{
+    flex:0 0 36px;width:36px;height:36px;border:0;border-radius:10px;
+    background:rgba(255,255,255,.28);color:var(--ink-soft);
+    display:grid;place-items:center;cursor:pointer;position:relative;z-index:2;
+    font-family:inherit;
+  }
+  .kebab:active{background:rgba(255,255,255,.5)}
+  .kebab svg{width:18px;height:18px}
+
+  .menu{
+    position:absolute;right:10px;top:64px;z-index:20;
+    min-width:186px;padding:6px;border-radius:14px;
+    background:#fffdfb;border:1px solid var(--line);
+    box-shadow:0 16px 36px rgba(90,50,30,.22);
+    opacity:0;transform:translateY(-6px) scale(.97);pointer-events:none;
+    transform-origin:top right;transition:opacity .14s ease,transform .14s ease;
+  }
+  .menu.open{opacity:1;transform:none;pointer-events:auto}
+  .menu button{
+    width:100%;display:flex;align-items:center;gap:9px;
+    background:none;border:0;border-radius:9px;padding:10px 10px;
+    font:600 13.5px/1.2 inherit;font-family:inherit;color:var(--ink);
+    text-align:left;cursor:pointer;
+  }
+  .menu button:hover,.menu button:active{background:#f7ece3}
+  .menu .mi{width:18px;text-align:center;font-size:15px}
+
+  /* ---------- note ---------- */
+  .note-box{
+    margin-top:18px;padding:18px 18px;border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--card-hi),var(--card));
+    box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.35);
+    text-align:center;font-size:13.5px;line-height:1.65;font-weight:700;color:var(--ink);
+  }
+  .note-box a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+
+  /* ---------- actions row ---------- */
+  .quick{display:flex;gap:10px;margin-top:16px}
+  .quick button{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+    padding:12px 10px;border-radius:13px;cursor:pointer;
+    font:700 13px/1 inherit;font-family:inherit;color:var(--ink);
+    background:rgba(255,255,255,.6);border:1px solid var(--line);
+    transition:transform .15s ease,background .15s ease;
+  }
+  .quick button:active{transform:scale(.97)}
+  .quick button:hover{background:#fff}
+
+  /* ---------- banner ---------- */
+  .banner{
+    margin-top:18px;border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.4);
+    line-height:0;
+  }
+  .banner img{width:100%;display:block}
+
+  footer{
+    text-align:center;margin-top:22px;font-size:11.5px;line-height:1.8;color:var(--ink-mute);
+  }
+
+  /* ---------- modal hướng dẫn ---------- */
+  .sheet-backdrop{
+    position:fixed;inset:0;z-index:50;background:rgba(30,16,10,.42);
+    display:flex;align-items:flex-end;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .18s ease;
+  }
+  .sheet-backdrop.open{opacity:1;pointer-events:auto}
+  .sheet{
+    width:100%;max-width:470px;max-height:82vh;overflow:auto;
+    background:#fffaf5;border-radius:22px 22px 0 0;padding:20px 20px 28px;
+    transform:translateY(18px);transition:transform .2s ease;
+  }
+  .sheet-backdrop.open .sheet{transform:none}
+  .sheet h3{font-size:16px;margin-bottom:4px;color:var(--ink)}
+  .sheet .sub{font-size:12.5px;color:var(--ink-mute);margin-bottom:14px}
+  .step{display:flex;gap:11px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .step:last-of-type{border-bottom:0}
+  .step .n{
+    flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#ff5d7e,#c96a4a);
+  }
+  .step p{font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+  .step b{color:var(--ink)}
+  .sheet .close{
+    margin-top:16px;width:100%;padding:13px;border-radius:13px;border:0;cursor:pointer;
+    background:var(--ink);color:#fff;font:700 14px/1 inherit;font-family:inherit;
+  }
+  .sheet .tip{
+    margin-top:12px;padding:12px 13px;border-radius:12px;background:#f8ebdf;
+    font-size:12.5px;line-height:1.6;color:var(--ink-soft);
+  }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,18px);
+    background:#2c1a12;color:#fff;padding:11px 17px;border-radius:999px;
+    font-size:13px;font-weight:600;opacity:0;pointer-events:none;z-index:60;
+    box-shadow:0 14px 32px rgba(0,0,0,.28);
+    transition:opacity .18s ease,transform .18s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:380px){
+    body{padding:20px 14px 38px}
+    .profile h1{font-size:27px}
+    .item-title{font-size:15.5px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ================= PROFILE ================= -->
+  <header class="profile">
+    <div class="avatar">
+      <img src="assets/avatar-cat.png" alt="hạ an">
+    </div>
+    <h1>hạ an</h1>
+    <div class="handle">@trankhahann09</div>
+
+    <nav class="socials" aria-label="Mạng xã hội">
+      <a href="https://www.tiktok.com/@trankhahann09" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 7.3a5.4 5.4 0 0 1-3.9-1.7v7.9a5.8 5.8 0 1 1-5-5.7v3a2.9 2.9 0 1 0 2 2.8V2h2.9a5.4 5.4 0 0 0 5.4 4.7v.6z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@trankhahann09" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/trankhahann09" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.3h2.5l.4-2.9h-2.9V9a1.7 1.7 0 0 1 1.9-1.9h1.1V4.5c-.6-.1-1.4-.2-2.2-.2-2.2 0-3.8 1.4-3.8 3.9v2.6H8v2.9h2.5V21h3z"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <!-- ================= FILE LIST ================= -->
+  <section class="list" id="fileList" aria-label="Danh sách file tải về">
+
+    <!-- FILE 1: StreakTok -->
+    <article class="item" data-file="files/StreakTok-VietHoa.apk" data-name="StreakTok Việt Hoá">
+      <div class="thumb">
+        <img src="assets/thumb-streaktok.png" alt="StreakTok Việt Hoá">
+      </div>
+      <div class="item-body">
+        <div class="item-title">StreakTok Việt Hoá</div>
+        <div class="item-sub">v1.1.0 <span class="dot">•</span> 2.0 MB <span class="dot">•</span> Tiếng Việt, không auto-update</div>
+      </div>
+      <button class="kebab" type="button" aria-label="Tùy chọn cho StreakTok Việt Hoá" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      </button>
+      <div class="menu" role="menu">
+        <button type="button" role="menuitem" data-action="download"><span class="mi">⬇️</span> Tải APK (2.0 MB)</button>
+        <button type="button" role="menuitem" data-action="copylink"><span class="mi">🔗</span> Sao chép link tải</button>
+        <button type="button" role="menuitem" data-action="guide"><span class="mi">📖</span> Hướng dẫn cài đặt</button>
+      </div>
+    </article>
+
+    <!-- Thêm file mới: copy khối <article class="item"> ở trên, sửa data-file, ảnh, tiêu đề và mô tả -->
+
+  </section>
+
+  <!-- ================= NOTE ================= -->
+  <div class="note-box">
+    Nếu gặp lỗi link tải hoặc cần hỗ trợ,<br>
+    nhắn em qua TikTok <a href="https://www.tiktok.com/@trankhahann09" target="_blank" rel="noopener">@trankhahann09</a> nhé!
+  </div>
+
+  <!-- ================= QUICK ACTIONS ================= -->
+  <div class="quick">
+    <button type="button" id="copyPageBtn">🔗 Copy link trang</button>
+    <button type="button" id="shareBtn">📤 Chia sẻ trang</button>
+  </div>
+
+  <!-- ================= BANNER ================= -->
+  <div class="banner">
+    <img src="assets/banner-haan.png" alt="hạ an — Mod game &amp; app">
+  </div>
+
+  <footer>
+    © 2026 hạ an · Chia sẻ miễn phí, không bán lại.<br>
+    Cập nhật mỗi tuần.
+  </footer>
+</main>
+
+<!-- ================= SHEET HƯỚNG DẪN ================= -->
+<div class="sheet-backdrop" id="guideBackdrop" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <h3 id="guideTitle">Hướng dẫn cài đặt APK</h3>
+    <div class="sub">Áp dụng cho hầu hết file APK / mod trong kho.</div>
+
+    <div class="step"><span class="n">1</span><p>Bấm <b>Tải APK</b>, đợi file tải xong trong mục <b>Downloads</b>.</p></div>
+    <div class="step"><span class="n">2</span><p>Nếu máy hỏi, bật <b>Cài đặt ứng dụng không rõ nguồn gốc</b> cho trình duyệt / trình quản lý file.</p></div>
+    <div class="step"><span class="n">3</span><p>Play Protect có thể cảnh báo vì app đã sửa đổi — chọn <b>Vẫn cài đặt</b>.</p></div>
+    <div class="step"><span class="n">4</span><p>Mở app, cấp quyền bộ nhớ / thông báo nếu được hỏi. Xong.</p></div>
+
+    <div class="tip">
+      Nếu báo “Ứng dụng chưa được cài đặt” hoặc lỗi chữ ký: gỡ bản cũ trước khi cài bản này.
+      Với StreakTok, bản Việt Hoá đã ký bằng đúng debug key gốc nên cài đè được, không mất dữ liệu.
+    </div>
+
+    <button class="close" type="button" id="guideClose">Đã hiểu</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">Đã copy</div>
+
+<script>
+(function(){
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  async function copyText(text, okMsg){
+    try{
+      await navigator.clipboard.writeText(text);
+      showToast(okMsg);
+    }catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast(okMsg); }
+      catch(err){ showToast('Không copy được, anh copy thủ công nhé'); }
+      ta.remove();
+    }
+  }
+
+  function absUrl(path){
+    return new URL(path, location.href).href;
+  }
+
+  function downloadFile(url, name){
+    const a = document.createElement('a');
+    a.href = url; a.download = name || '';
+    a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ---- kebab menu ----
+  const items = document.querySelectorAll('.item');
+  items.forEach(item => {
+    const kebab = item.querySelector('.kebab');
+    const menu = item.querySelector('.menu');
+    const file = item.dataset.file;
+    const name = item.dataset.name || 'file';
+
+    function closeMenu(){
+      menu.classList.remove('open');
+      kebab.setAttribute('aria-expanded','false');
+    }
+    function openMenu(){
+      document.querySelectorAll('.menu.open').forEach(m => {
+        if(m !== menu){
+          m.classList.remove('open');
+          const k = m.closest('.item')?.querySelector('.kebab');
+          if(k) k.setAttribute('aria-expanded','false');
+        }
+      });
+      menu.classList.toggle('open');
+      kebab.setAttribute('aria-expanded', menu.classList.contains('open') ? 'true' : 'false');
+    }
+
+    kebab.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      openMenu();
+    });
+
+    menu.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if(!btn) return;
+      e.preventDefault(); e.stopPropagation();
+      const action = btn.dataset.action;
+      if(action === 'download'){
+        downloadFile(file, decodeURIComponent(file.split('/').pop()));
+        showToast('Đang tải ' + name + '…');
+      } else if(action === 'copylink'){
+        copyText(absUrl(file), 'Đã copy link tải');
+      } else if(action === 'guide'){
+        openGuide();
+      }
+      closeMenu();
+    });
+
+    // Bấm vào thân thẻ = tải luôn
+    item.addEventListener('click', e => {
+      if(e.target.closest('.kebab') || e.target.closest('.menu')) return;
+      downloadFile(file, decodeURIComponent(file.split('/').pop()));
+      showToast('Đang tải ' + name + '…');
+    });
+  });
+
+  document.addEventListener('click', e => {
+    if(!e.target.closest('.menu') && !e.target.closest('.kebab')){
+      document.querySelectorAll('.menu.open').forEach(m => {
+        m.classList.remove('open');
+        const k = m.closest('.item')?.querySelector('.kebab');
+        if(k) k.setAttribute('aria-expanded','false');
+      });
+    }
+  });
+
+  // ---- guide sheet ----
+  const backdrop = document.getElementById('guideBackdrop');
+  function openGuide(){
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden','false');
+  }
+  function closeGuide(){
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden','true');
+  }
+  document.getElementById('guideClose').addEventListener('click', closeGuide);
+  backdrop.addEventListener('click', e => { if(e.target === backdrop) closeGuide(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeGuide(); });
+
+  // ---- quick actions ----
+  document.getElementById('copyPageBtn').addEventListener('click', () => {
+    copyText(location.href, 'Đã copy link trang');
+  });
+
+  const shareBtn = document.getElementById('shareBtn');
+  if(navigator.share){
+    shareBtn.addEventListener('click', async () => {
+      try{
+        await navigator.share({
+          title: document.title,
+          text: 'Kho APK & Mod — hạ an',
+          url: location.href
+        });
+      }catch(e){}
+    });
+  } else {
+    shareBtn.addEventListener('click', () => copyText(location.href, 'Đã copy link trang'));
+  }
+})();
+</script>
+</body>
+</html>
