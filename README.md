@@ -12,8 +12,9 @@ share-page/
 ├── files/
 │   └── StreakTok-VietHoa.apk   # file tải trực tiếp
 └── assets/
-    ├── avatar-cat.png          # avatar mèo trắng
-    ├── avatar-ha.png           # avatar chữ ha
+    ├── avatar-haan.jpg         # avatar chính (logo Ha An neon xanh)
+    ├── avatar-cat.png          # avatar mèo trắng (dự phòng)
+    ├── avatar-ha.png           # avatar chữ ha (dự phòng)
     ├── thumb-streaktok.png     # thumbnail thẻ StreakTok
     └── banner-haan.png         # banner cuối trang
 ```
