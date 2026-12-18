@@ -26,17 +26,25 @@
     --shadow:0 10px 26px rgba(120,72,45,.14);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;background:#fdf7f1}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     color:var(--ink);
-    background:
-      radial-gradient(900px 460px at 84% -8%, rgba(255,176,128,.42), transparent 62%),
-      radial-gradient(700px 420px at -10% 22%, rgba(255,209,224,.45), transparent 60%),
-      linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
     min-height:100vh;
     display:flex;justify-content:center;
     padding:26px 18px 44px;
+    position:relative;
+  }
+  /* ảnh nền: con đường tuyết mùa đông + lớp phủ kem sáng để chữ luôn rõ */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      linear-gradient(180deg,
+        rgba(253,247,241,.80) 0%,
+        rgba(253,247,241,.46) 24%,
+        rgba(253,241,231,.50) 58%,
+        rgba(250,238,226,.88) 100%),
+      url("assets/bg-winter.jpg") center 30%/cover no-repeat;
   }
   .wrap{width:100%;max-width:470px}
 
@@ -53,8 +61,9 @@
     font-family:Georgia,"Times New Roman",serif;
     font-size:30px;font-weight:700;letter-spacing:.2px;color:var(--ink);
     line-height:1.15;
+    text-shadow:0 1px 14px rgba(255,255,255,.92),0 0 4px rgba(255,255,255,.7);
   }
-  .profile .handle{font-size:13px;color:var(--ink-mute);margin-top:3px;letter-spacing:.2px}
+  .profile .handle{font-size:13px;color:var(--ink-soft);margin-top:3px;letter-spacing:.2px;text-shadow:0 1px 10px rgba(255,255,255,.9)}
   .socials{display:flex;justify-content:center;gap:18px;margin-top:14px}
   .socials a{
     width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
