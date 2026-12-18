@@ -17,6 +17,7 @@ share-page/
     ├── avatar-ha.png           # avatar chữ ha (dự phòng)
     ├── thumb-streaktok.png     # thumbnail thẻ StreakTok
     ├── banner-haan-tech.png    # banner công nghệ navy + neon cyan
+    ├── qr-zalopay.jpg          # QR ZaloPay (ủng hộ)
     └── bg-winter.jpg           # ảnh nền (đường tuyết mùa đông)
 ```
 
