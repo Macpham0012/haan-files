@@ -1,5 +1,8 @@
 # Trang chia sẻ link tải file — hạ an
 
+**Link đang chạy:** https://macpham0012.github.io/haan-files/  
+**Repo:** https://github.com/Macpham0012/haan-files (GitHub Pages, nhánh `main` / thư mục gốc)
+
 Website tĩnh hoàn chỉnh, kéo thả là chạy. Giao diện sáng màu kem–đào, danh sách file dạng thẻ (kiểu trang link-in-bio), tối ưu điện thoại.
 
 ```
