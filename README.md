@@ -16,7 +16,7 @@ share-page/
     ├── avatar-cat.png          # avatar mèo trắng (dự phòng)
     ├── avatar-ha.png           # avatar chữ ha (dự phòng)
     ├── thumb-streaktok.png     # thumbnail thẻ StreakTok
-    ├── banner-haan.png         # banner cuối trang
+    ├── banner-haan-tech.png    # banner công nghệ navy + neon cyan
     └── bg-winter.jpg           # ảnh nền (đường tuyết mùa đông)
 ```
 
